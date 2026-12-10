@@ -89,20 +89,20 @@ void EndpointObject::parseExpose(const QString &exposeName, const QJsonObject &e
         {
             QList <QString> properties = {"targetTemperature", "systemMode", "operationMode", "fanMode", "swingMode", "heatMode"};
 
-            addProperty("temperature")->setUnit("°C");
+            addProperty(QString("temperature").append(suffix))->setUnit("°C");
 
-            if (endpointOptions.contains("runningStatus"))
-                addProperty("running")->setNote("true = active, false = idle");
+            if (endpointOptions.contains(QString("runningStatus").append(suffix)))
+                addProperty(QString("running").append(suffix))->setNote("true = active, false = idle");
 
             for (int i = 0; i < properties.length(); i++)
             {
-                const QString &name = properties.at(i);
+                QString name = QString(properties.at(i)).append(suffix);
 
                 if (endpointOptions.contains(name))
                 {
                     Property property = addProperty(name, true, endpointOptions.value(name).toObject());
 
-                    if (name != "targetTemperature")
+                    if (properties.at(i) != "targetTemperature")
                         continue;
 
                     property->setUnit("°C");
